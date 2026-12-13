@@ -7,7 +7,7 @@ const REFRESH_COOKIE_NAME = 'solar_refresh_token';
 function getCookieOptions() {
   return {
     httpOnly: true,
-    sameSite: 'none',
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
     secure: env.nodeEnv === 'production',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/api/v1/auth',
