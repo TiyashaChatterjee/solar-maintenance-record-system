@@ -4,12 +4,14 @@
   "private": true,
   "description": "Web-based Solar Panel Maintenance Record System (MERN Stack + Tailwind CSS)",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
-    "dev:server": "npm --prefix server run dev",
-    "dev:client": "npm --prefix client run dev",
-    "seed": "npm --prefix server run seed",
-    "test:server": "npm --prefix server test",
-    "test:client": "npm --prefix client test",
-    "build:client": "npm --prefix client run build"
+    "install:all": "npm --prefix Backend install && npm --prefix Frontend install",
+    "dev:server": "npm --prefix Backend run dev",
+    "dev:client": "npm --prefix Frontend run dev",
+    "dev:backend": "npm --prefix Backend run dev",
+    "dev:frontend": "npm --prefix Frontend run dev",
+    "seed": "npm --prefix Backend run seed",
+    "test:server": "npm --prefix Backend test",
+    "test:client": "npm --prefix Frontend test",
+    "build:client": "npm --prefix Frontend run build"
   }
 }
