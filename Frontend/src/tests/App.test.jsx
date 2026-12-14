@@ -8,6 +8,7 @@ import RoleGuard from '../components/layout/RoleGuard';
 import RecordDetailModal from '../components/records/RecordDetailModal';
 import TaskFormModal from '../components/tasks/TaskFormModal';
 import { ToastProvider } from '../context/ToastContext';
+import { ThemeProvider } from '../context/ThemeContext';
 
 const mockUseAuth = vi.fn();
 
@@ -20,14 +21,20 @@ describe('Frontend Component & Workflow Tests', () => {
     mockUseAuth.mockReturnValue({ user: null, loading: false, login: vi.fn() });
 
     render(
-      <MemoryRouter>
-        <ToastProvider>
-          <LoginPage />
-        </ToastProvider>
-      </MemoryRouter>
+      <ThemeProvider>
+        <MemoryRouter>
+          <ToastProvider>
+            <LoginPage />
+          </ToastProvider>
+        </MemoryRouter>
+      </ThemeProvider>
     );
 
     expect(screen.getByText('SolarOps')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Switch to night theme/i }));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: /Switch to light theme/i }));
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: /Fill Admin/i }));
     expect(screen.getByLabelText(/Email Address/i)).toHaveValue('admin@solarops.edu');
     const passwordInput = screen.getByLabelText(/^Password$/i);

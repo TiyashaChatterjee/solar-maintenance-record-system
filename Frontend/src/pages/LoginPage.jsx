@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Sun, Lock, Mail, ShieldPlus } from 'lucide-react';
+import { Sun, Lock, Mail, ShieldPlus, Moon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { useTheme } from '../context/ThemeContext';
 import { authApi } from '../api/services';
 import Modal from '../components/common/Modal';
 import PasswordInput from '../components/common/PasswordInput';
@@ -11,6 +12,7 @@ import { extractErrorMessage } from '../utils/formatters';
 export default function LoginPage() {
   const { user, login } = useAuth();
   const { showToast } = useToast();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -37,7 +39,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       const loggedInUser = await login({ email, password });
-      showToast(`Welcome back, ${loggedInUser.name}`);
+      showToast(`Welcome, ${loggedInUser.name}`);
       navigate('/dashboard');
     } catch (err) {
       setError(extractErrorMessage(err, 'Invalid credentials.'));
@@ -69,20 +71,28 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
-        <div className="bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-7 text-slate-950">
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+      <div className="max-w-md w-full bg-white rounded-lg border border-slate-200 border-t-4 border-t-amber-500 shadow-sm overflow-hidden">
+        <div className="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center">
-              <Sun className="w-6 h-6" />
+            <div className="w-9 h-9 rounded-md bg-slate-900 text-amber-400 flex items-center justify-center">
+              <Sun className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight">SolarOps</h1>
-              <p className="text-xs font-medium text-slate-900/80">
+              <h1 className="text-lg font-bold tracking-tight text-slate-900">SolarOps</h1>
+              <p className="text-xs text-slate-500">
                 Solar Panel Maintenance Record System
               </p>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to night theme'}
+            className="p-2 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100"
+          >
+            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+          </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
