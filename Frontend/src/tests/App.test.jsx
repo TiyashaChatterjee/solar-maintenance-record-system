@@ -30,7 +30,16 @@ describe('Frontend Component & Workflow Tests', () => {
     expect(screen.getByText('SolarOps')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Fill Admin/i }));
     expect(screen.getByLabelText(/Email Address/i)).toHaveValue('admin@solarops.edu');
-    expect(screen.getByLabelText(/Password/i)).toHaveValue('Admin@123');
+    const passwordInput = screen.getByLabelText(/^Password$/i);
+    expect(passwordInput).toHaveValue('Admin@123');
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
+    fireEvent.click(screen.getByRole('button', { name: /Show password/i }));
+    expect(passwordInput).toHaveAttribute('type', 'text');
+
+    fireEvent.click(screen.getByRole('button', { name: /Hide password/i }));
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
     expect(
       screen.getByRole('button', { name: /Bootstrap Initial Admin/i })
     ).toBeInTheDocument();

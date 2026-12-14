@@ -4,6 +4,7 @@ import { siteApi, userApi } from '../api/services';
 import { useToast } from '../context/ToastContext';
 import Modal from '../components/common/Modal';
 import EmptyState from '../components/common/EmptyState';
+import PasswordInput from '../components/common/PasswordInput';
 import { extractErrorMessage } from '../utils/formatters';
 
 export default function TechniciansPage() {
@@ -269,13 +270,11 @@ export default function TechniciansPage() {
                 <label className="block text-xs font-medium text-slate-700 mb-1">
                   Initial Password *
                 </label>
-                <input
-                  type="password"
+                <PasswordInput
                   required
                   minLength={6}
                   value={form.password}
                   onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
             </>

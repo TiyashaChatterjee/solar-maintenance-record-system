@@ -32,7 +32,7 @@ async function seedDatabase({ silent = false, onlyIfEmpty = false } = {}) {
 
   const admin = await User.create({
     name: 'Dr. Tiyasha Chatterjee',
-    email: 'tiyasha@solar.edu',
+    email: 'admin@solarops.edu',
     passwordHash: adminHash,
     role: 'admin',
     phone: '+91-9876543210',
